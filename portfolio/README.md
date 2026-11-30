@@ -25,7 +25,7 @@ README.md      this file
 - Accessibility: skip link, visible focus, ARIA states, reduced-motion support
 
 ## Featured project: Hack Airport
-An educational team project simulating flight booking and three browser-only web security labs (IDOR, broken access control, coupon replay). Includes interactive 2D/3D cabin views and vulnerable/fixed comparisons. No real booking or payments are processed.
+Built end-to-end by Osama Alsmadi as part of a 42 Amman team project, Hack Airport simulates flight booking and three browser-only security labs (IDOR, broken access control and coupon replay). It includes interactive 2D/3D cabin views and vulnerable/fixed comparisons. No real booking or payments are processed.
 - [Live demo](https://osamaalsmadi.github.io/osamaalsmadi/)
 - [Source code](https://github.com/osamaalsmadi/osamaalsmadi/tree/main/projects/hack-airport-lab)
 
