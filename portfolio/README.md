@@ -3,8 +3,8 @@
 A responsive, bilingual (English / Arabic) portfolio built from scratch with **pure HTML, CSS and JavaScript** (no frameworks, templates or UI libraries).
 
 ## How to run
-- **Computer:** unzip the folder, then double-click `index.html` (or open the folder in VS Code and use *Live Server*).
-- **Mobile:** upload the folder to GitHub Pages / Netlify and open the link on your phone (see "Publish online").
+- **Computer:** open the [published site](https://osamaalsmadi.github.io/Personal-Portfolio/portfolio/) or open `index.html` locally.
+- **Mobile:** open the published site on a phone; the layout adapts to smaller screens.
 
 ## Project structure
 ```
@@ -19,7 +19,7 @@ README.md      this file
 - Navbar with scroll-spy, mobile menu, theme switcher, language switcher, CV download, neural-background on/off
 - About Me with avatar selector (changes `img.src` and `img.alt` with a CSS fade transition)
 - Animated counters, experience/education timeline, skills grid, projects 00-04, hobbies
-- Contact form (validation + Formspree or mail app), footer, back-to-top button
+- Contact form (validation + FormSubmit delivery), footer, back-to-top button
 - English / Arabic with automatic `lang` and `dir` (`ltr` / `rtl`); layout uses CSS logical properties so RTL never breaks
 - Interactive neural-network canvas background that reacts to the pointer
 - Accessibility: skip link, visible focus, ARIA states, reduced-motion support
@@ -29,37 +29,23 @@ Built end-to-end by Osama Alsmadi as part of a 42 Amman team project, Hack Airpo
 - [Live demo](https://osamaalsmadi.github.io/osamaalsmadi/)
 - [Source code](https://github.com/osamaalsmadi/osamaalsmadi/tree/main/projects/hack-airport-lab)
 
-## Event lifecycle (write this part in your own words)
-Every interactive feature follows the same four steps:
-
-**User action -> Event firing -> JavaScript callback -> DOM/CSS mutation**
-
-Example 1: Theme button
-1. *User action:* the visitor clicks the palette button.
-2. *Event firing:* the browser fires a `click` event on `#themeBtn`.
-3. *Callback:* the function registered with `addEventListener('click', ...)` runs and moves to the next theme in the `themes` array.
-4. *DOM/CSS mutation:* it sets `data-theme` on `<body>`; the CSS variables for that theme apply, so colours change instantly.
-
-Example 2: Language button
-1. Click on `#langBtn` -> 2. `click` event -> 3. `setLanguage()` runs ->
-4. It sets `lang` and `dir` on `<html>`, replaces every `data-i18n` text from the dictionary, and the layout flips to RTL.
-
-Example 3: Avatar selector
-1. Click on a photo chip -> 2. `click` event (caught on the container) -> 3. callback adds the `fade` class, waits for the transition, then sets `img.src` and `img.alt` ->
-4. CSS transition fades the new photo in.
-
-> TODO: rewrite the three examples above in your own words before submitting.
+## Interaction details
+The page uses small JavaScript handlers to update the interface:
+- The theme control changes `data-theme` on the body, which switches the CSS variables.
+- The language control updates the page text and sets the document language and direction for English or Arabic.
+- The avatar selector changes the selected photo and its alternative text, with a fade transition.
+- Navigation, animated counters, the neural background and contact form each have dedicated event handlers.
 
 ## Settings you can change
 | What | Where |
 |---|---|
-| Form delivery | `FORM_ENDPOINT` in `script.js`: uses FormSubmit (send one test message, then click "Activate" in the email you receive). Replace with a Formspree URL if you prefer |
+| Form delivery | `FORM_ENDPOINT` in `script.js` sends form submissions through FormSubmit to the portfolio contact email. First-time use may require email activation; avoid including sensitive information in messages. |
 | Texts (EN / AR) | the `translations` object at the top of `script.js` |
 | Project screenshots | replace `assets/images/projects/p0.svg ... p4.svg` (or use PNG/JPG and update the `src` in `index.html`) |
 | Profile photos | `photos` array in `script.js` + `assets/images/` |
 | Colours of the themes | top of `style.css` |
 
 ## Publish online (GitHub Pages)
-1. Create a repository (for example `Personal-Portfolio`) and upload all files, keeping the folder structure.
-2. Repository *Settings -> Pages -> Deploy from branch -> main / root*.
-3. After publishing, change `og:image` in `index.html` to the full `https://...` URL of `assets/images/og-cover.jpg` so link previews work on LinkedIn.
+The live site is published from the `portfolio/` directory in this repository: [Personal Portfolio](https://osamaalsmadi.github.io/Personal-Portfolio/portfolio/).
+
+Keep `index.html`, `style.css`, `script.js` and `assets/` together under `portfolio/` when making updates. The Open Graph image uses the public URL `https://osamaalsmadi.github.io/Personal-Portfolio/portfolio/assets/images/og-cover.jpg`; update it if the Pages path changes.
